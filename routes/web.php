@@ -17,7 +17,7 @@ Route::get('/learning-approach', [PageController::class, 'learningApproach'])->n
 Route::get('/facilities', [PageController::class, 'facilities'])->name('facilities');
 Route::get('/admission', [PageController::class, 'admission'])->name('admission');
 Route::post('/admission/inquiry', [PageController::class, 'submitInquiry'])->name('admission.submit');
-Route::get('/parent-corner', [PageController::class, 'parentCorner'])->name('parent-corner');
+Route::get('/notices', [PageController::class, 'notices'])->name('notices');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact/submit', [PageController::class, 'submitContact'])->name('contact.submit');
 
@@ -45,6 +45,7 @@ Route::middleware(AdminMiddleware::class)->prefix('admin')->name('admin.')->grou
     // Page Content Editor
     Route::get('/pages/{pageKey}/edit', [PageContentController::class, 'edit'])->name('pages.edit');
     Route::post('/pages/{pageKey}/update', [PageContentController::class, 'update'])->name('pages.update');
+    Route::post('/pages/{pageKey}/inline-update', [PageContentController::class, 'inlineUpdate'])->name('pages.inline-update');
 
     // Admission Inquiries
     Route::get('/inquiries', [DashboardController::class, 'inquiries'])->name('inquiries.index');

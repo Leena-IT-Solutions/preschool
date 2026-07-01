@@ -2,6 +2,9 @@
 
 @section('title', 'Our Facilities')
 
+@section('meta_description', $content['seo']['meta_description'] ?? 'Explore our child-friendly campus facilities, including modern classrooms, sensory gardens, play areas, and secure environments.')
+@section('meta_keywords', $content['seo']['meta_keywords'] ?? 'school infrastructure, indoor playground, sensory garden, child safety, smart classrooms, preschool campus')
+
 @section('content')
     <!-- Hero Section -->
     <section class="relative bg-[#fef08a] pt-20 pb-20 overflow-hidden">
@@ -34,10 +37,10 @@
             <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-brand-yellow/20 text-brand-yellow-dark border border-brand-yellow/25 uppercase tracking-wider">
                 🏡 Our Safe Haven
             </span>
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
+            <h1 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="facilities" data-section="hero" data-field="title" @endif class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
                 {{ $content['hero']['title'] ?? 'Our Playful Campus' }}
             </h1>
-            <p class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed font-medium">
+            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="facilities" data-section="hero" data-field="subtitle" @endif class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed font-medium">
                 {{ $content['hero']['subtitle'] ?? 'A safe, clean, and vibrant space designed specifically for early learners.' }}
             </p>
         </div>
@@ -54,7 +57,7 @@
     <section id="facilities-grid" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <h2 class="text-3xl font-extrabold text-gray-900">
+                <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="facilities" data-section="items" data-field="title" @endif class="text-3xl font-extrabold text-gray-900">
                     {{ $content['items']['title'] ?? 'What Makes Our Campus Special' }}
                 </h2>
                 <div class="w-24 h-2 bg-brand-green rounded-full mx-auto"></div>
@@ -76,14 +79,14 @@
                             'yellow' => ['bg' => 'bg-brand-yellow/10', 'text' => 'text-brand-yellow-dark', 'border' => 'border-brand-yellow/20', 'hover' => 'hover:border-brand-yellow shadow-brand-yellow/5']
                         ];
                     @endphp
-                    @foreach($content['items']['list'] as $item)
+                    @foreach($content['items']['list'] as $index => $item)
                         @php
                             $c = $colors[$item['color'] ?? 'sky'];
                             $iconName = $icons[$item['title']] ?? 'sparkles';
                         @endphp
                         <div class="bg-white rounded-[2.5rem] border-2 {{ $c['border'] }} {{ $c['hover'] }} hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col group">
                             @if(!empty($item['image_path']))
-                                <div class="h-52 w-full overflow-hidden relative">
+                                <div @if(auth()->check() && auth()->user()->role === 'admin') data-inline-image="true" data-page="facilities" data-section="items" data-field="list.{{ $index }}.image_path" @endif class="h-52 w-full overflow-hidden relative">
                                     <img src="{{ asset('storage/' . $item['image_path']) }}" alt="{{ $item['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                     <!-- Icon overlayed in corner -->
                                     <div class="absolute bottom-4 right-4 w-12 h-12 rounded-xl bg-white/90 backdrop-blur-sm {{ $c['text'] }} flex items-center justify-center shadow-md">
@@ -98,9 +101,9 @@
                                             <i data-lucide="{{ $iconName }}" class="w-6 h-6"></i>
                                         </div>
                                     @endif
-                                    <h3 class="text-2xl font-bold text-gray-900 font-playful">{{ $item['title'] }}</h3>
+                                    <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="facilities" data-section="items" data-field="list.{{ $index }}.title" @endif class="text-2xl font-bold text-gray-900 font-playful">{{ $item['title'] }}</h3>
                                 </div>
-                                <p class="text-sm text-gray-600 leading-relaxed font-medium">
+                                <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="facilities" data-section="items" data-field="list.{{ $index }}.desc" @endif class="text-sm text-gray-600 leading-relaxed font-medium">
                                     {{ $item['desc'] }}
                                 </p>
                             </div>

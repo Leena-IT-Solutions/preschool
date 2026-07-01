@@ -5,11 +5,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Welcome') | {{ $siteSettings->school_name }}</title>
     
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="@yield('meta_description', 'Nurturing curiosity, fostering creativity, and building strong character at Graceheart Preschool. Explore our early learning programs today.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'preschool, early learning, child care, kindergarten, play school, kids education, nursery, admission')">
+    <link rel="canonical" href="{{ request()->url() }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request()->url() }}">
+    <meta property="og:title" content="@yield('title', 'Welcome') | {{ $siteSettings->school_name }}">
+    <meta property="og:description" content="@yield('meta_description', 'Nurturing curiosity, fostering creativity, and building strong character at Graceheart Preschool.')">
+    <meta property="og:image" content="{{ $siteSettings->logo_path ? asset('storage/' . $siteSettings->logo_path) : asset('assets/logo-share.png') }}">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ request()->url() }}">
+    <meta property="twitter:title" content="@yield('title', 'Welcome') | {{ $siteSettings->school_name }}">
+    <meta property="twitter:description" content="@yield('meta_description', 'Nurturing curiosity, fostering creativity, and building strong character at Graceheart Preschool.')">
+    <meta property="twitter:image" content="{{ $siteSettings->logo_path ? asset('storage/' . $siteSettings->logo_path) : asset('assets/logo-share.png') }}">
+
     <!-- Vite CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0/dist/umd/lucide.js"></script>
+
+    @auth
+        @if(auth()->user()->role === 'admin')
+            <!-- Admin Inline Editing Styles -->
+            <style>
+                [data-inline-editable="true"] {
+                    position: relative;
+                    transition: all 0.2s ease;
+                    border-radius: 4px;
+                }
+                [data-inline-editable="true"]:hover {
+                    outline: 2px dashed #fb923c !important; /* Brand orange color */
+                    outline-offset: 4px;
+                    background-color: rgba(251, 146, 60, 0.05);
+                    cursor: text;
+                }
+                [data-inline-editable="true"]:focus {
+                    outline: 2px solid #fb923c !important;
+                    outline-offset: 4px;
+                    background-color: rgba(251, 146, 60, 0.1);
+                }
+                /* Toast container */
+                #inline-editor-toast-container {
+                    position: fixed;
+                    top: 24px;
+                    right: 24px;
+                    z-index: 9999;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    pointer-events: none;
+                }
+                .inline-editor-toast {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    background-color: #0f172a;
+                    color: #ffffff;
+                    padding: 12px 18px;
+                    border-radius: 12px;
+                    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    opacity: 0;
+                    transform: translateY(-20px);
+                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+                .inline-editor-toast.show {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+                [data-inline-image="true"] {
+                    position: relative;
+                    transition: all 0.2s ease;
+                }
+                [data-inline-image="true"]::after {
+                    content: "Change Photo 📷";
+                    position: absolute;
+                    inset: 0;
+                    background: rgba(15, 23, 42, 0.6);
+                    backdrop-filter: blur(4px);
+                    color: #ffffff;
+                    font-size: 0.75rem;
+                    font-weight: 800;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    opacity: 0;
+                    transition: opacity 0.2s ease;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    z-index: 10;
+                }
+                [data-inline-image="true"]:hover::after {
+                    opacity: 1;
+                }
+                [data-inline-file="true"] {
+                    position: relative;
+                    transition: all 0.2s ease;
+                }
+                [data-inline-file="true"]::after {
+                    content: "Upload File 📎";
+                    position: absolute;
+                    inset: 0;
+                    background: rgba(15, 23, 42, 0.7);
+                    backdrop-filter: blur(4px);
+                    color: #ffffff;
+                    font-size: 0.75rem;
+                    font-weight: 800;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    opacity: 0;
+                    transition: opacity 0.2s ease;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    z-index: 10;
+                }
+                [data-inline-file="true"]:hover::after {
+                    opacity: 1;
+                }
+            </style>
+        @endif
+    @endauth
 </head>
 <body class="bg-brand-cream-light text-gray-800 antialiased font-sans flex flex-col min-h-screen selection:bg-brand-sky selection:text-white" data-gramm="false" data-enable-grammarly="false">
 
@@ -43,7 +166,7 @@
                             ['route' => 'learning-approach', 'label' => 'Learning', 'color' => 'hover:bg-brand-orange-light hover:text-brand-orange-dark'],
                             ['route' => 'facilities', 'label' => 'Facilities', 'color' => 'hover:bg-brand-yellow-light hover:text-brand-yellow-dark'],
                             ['route' => 'admission', 'label' => 'Admissions', 'color' => 'hover:bg-brand-sky-light hover:text-brand-sky-dark'],
-                            ['route' => 'parent-corner', 'label' => 'Parent Corner', 'color' => 'hover:bg-brand-green-light hover:text-brand-green-dark'],
+                            ['route' => 'notices', 'label' => 'Notices', 'color' => 'hover:bg-brand-green-light hover:text-brand-green-dark'],
                             ['route' => 'contact', 'label' => 'Contact', 'color' => 'hover:bg-brand-orange-light hover:text-brand-orange-dark']
                         ];
                     @endphp
@@ -145,7 +268,7 @@
                 <div>
                     <h4 class="text-base font-bold text-white mb-4 font-playful tracking-wide">For Parents</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="{{ route('parent-corner') }}" class="text-gray-300 hover:text-brand-sky transition-colors">FAQ & Resources</a></li>
+                        <li><a href="{{ route('notices') }}" class="text-gray-300 hover:text-brand-sky transition-colors">Notices</a></li>
                         <li><a href="{{ route('admission') }}#inquiry" class="text-gray-300 hover:text-brand-green transition-colors">Admission Inquiry</a></li>
                         <li><a href="{{ route('contact') }}" class="text-gray-300 hover:text-brand-orange transition-colors">Location & Directions</a></li>
                         <li><a href="{{ route('admin.login') }}" class="text-gray-400 hover:text-white transition-colors">Staff Login</a></li>
@@ -203,5 +326,259 @@
             }
         });
     </script>
+
+    @auth
+        @if(auth()->user()->role === 'admin')
+            <!-- Floating Toast Container -->
+            <div id="inline-editor-toast-container"></div>
+
+            <!-- Admin Inline Editing Scripts -->
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const editableElements = document.querySelectorAll('[data-inline-editable="true"]');
+                    const toastContainer = document.getElementById('inline-editor-toast-container');
+
+                    function showToast(message, type = 'info') {
+                        const toast = document.createElement('div');
+                        toast.className = 'inline-editor-toast';
+                        
+                        let iconHtml = '';
+                        if (type === 'success') {
+                            iconHtml = '<svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+                        } else if (type === 'error') {
+                            iconHtml = '<svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>';
+                        } else {
+                            // loading
+                            iconHtml = '<svg class="animate-spin w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+                        }
+
+                        toast.innerHTML = iconHtml + '<span>' + message + '</span>';
+                        toastContainer.appendChild(toast);
+                        
+                        // Trigger reflow to apply animations
+                        toast.offsetHeight;
+                        toast.classList.add('show');
+
+                        if (type !== 'loading') {
+                            setTimeout(() => {
+                                toast.classList.remove('show');
+                                setTimeout(() => toast.remove(), 300);
+                            }, 3000);
+                        }
+                        return toast;
+                    }
+
+                    // Prevent click navigation on editable spans/buttons
+                    editableElements.forEach(el => {
+                        el.addEventListener('click', (e) => {
+                            if (el.getAttribute('contenteditable') === 'true') {
+                                e.preventDefault();
+                                e.stopPropagation();
+                            }
+                        });
+
+                        // For headers/single-line elements, save and blur on Enter key
+                        const isParagraph = el.tagName.toLowerCase() === 'p';
+                        el.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' && !isParagraph && !e.shiftKey) {
+                                e.preventDefault();
+                                el.blur();
+                            }
+                        });
+
+                        // Save when focus is lost (blur)
+                        el.addEventListener('blur', () => {
+                            const originalValue = el.dataset.originalValue || el.innerText.trim();
+                            const currentValue = el.innerText.trim();
+
+                            if (originalValue === currentValue) {
+                                return; // No change
+                            }
+
+                            const page = el.dataset.page;
+                            const section = el.dataset.section;
+                            const field = el.dataset.field;
+
+                            const loadingToast = showToast('Saving changes...', 'loading');
+
+                            fetch(`/admin/pages/${page}/inline-update`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                    'Accept': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    section_key: section,
+                                    field: field,
+                                    value: currentValue
+                                })
+                            })
+                            .then(response => {
+                                loadingToast.remove();
+                                if (!response.ok) {
+                                    throw new Error('Network response was not ok');
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                if (data.success) {
+                                    showToast('Content updated successfully!', 'success');
+                                    el.dataset.originalValue = currentValue;
+                                } else {
+                                    throw new Error(data.message || 'Saving failed');
+                                }
+                            })
+                            .catch(err => {
+                                loadingToast.remove();
+                                showToast('Error saving: ' + err.message, 'error');
+                                // Revert value
+                                el.innerText = originalValue;
+                            });
+                        });
+
+                        // Store original value
+                        el.dataset.originalValue = el.innerText.trim();
+                    });
+
+                    // Handle dynamic image uploads
+                    const imageContainers = document.querySelectorAll('[data-inline-image="true"]');
+                    imageContainers.forEach(container => {
+                        container.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            // Create a temporary file input
+                            const fileInput = document.createElement('input');
+                            fileInput.type = 'file';
+                            fileInput.accept = 'image/*';
+
+                            fileInput.addEventListener('change', () => {
+                                if (fileInput.files.length === 0) return;
+
+                                const file = fileInput.files[0];
+                                const page = container.dataset.page;
+                                const section = container.dataset.section;
+                                const field = container.dataset.field;
+
+                                const loadingToast = showToast('Uploading image...', 'loading');
+
+                                const formData = new FormData();
+                                formData.append('section_key', section);
+                                formData.append('field', field);
+                                formData.append('file', file);
+
+                                fetch(`/admin/pages/${page}/inline-update`, {
+                                    method: 'POST',
+                                    headers: {
+                                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                        'Accept': 'application/json'
+                                    },
+                                    body: formData
+                                })
+                                .then(response => {
+                                    loadingToast.remove();
+                                    if (!response.ok) {
+                                        throw new Error('Image upload failed');
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    if (data.success && data.url) {
+                                        showToast('Image updated successfully!', 'success');
+                                        // Update the img inside the container
+                                        let img = container.querySelector('img');
+                                        if (img) {
+                                            img.src = data.url;
+                                        } else {
+                                            // If there was no image (just placeholder icon), create an image tag
+                                            container.innerHTML = `<img src="${data.url}" class="w-full h-full object-cover">`;
+                                        }
+                                    } else {
+                                        throw new Error(data.message || 'Upload failed');
+                                    }
+                                })
+                                .catch(err => {
+                                    loadingToast.remove();
+                                    showToast('Error uploading: ' + err.message, 'error');
+                                });
+                            });
+
+                            fileInput.click();
+                        });
+                    });
+
+                    // Handle dynamic file/document uploads
+                    const fileContainers = document.querySelectorAll('[data-inline-file="true"]');
+                    fileContainers.forEach(container => {
+                        container.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            // Create a temporary file input
+                            const fileInput = document.createElement('input');
+                            fileInput.type = 'file';
+                            fileInput.accept = '.pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg';
+
+                            fileInput.addEventListener('change', () => {
+                                if (fileInput.files.length === 0) return;
+
+                                const file = fileInput.files[0];
+                                const page = container.dataset.page;
+                                const section = container.dataset.section;
+                                const field = container.dataset.field;
+
+                                const loadingToast = showToast('Uploading document...', 'loading');
+
+                                const formData = new FormData();
+                                formData.append('section_key', section);
+                                formData.append('field', field);
+                                formData.append('file', file);
+
+                                fetch(`/admin/pages/${page}/inline-update`, {
+                                    method: 'POST',
+                                    headers: {
+                                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                        'Accept': 'application/json'
+                                    },
+                                    body: formData
+                                })
+                                .then(response => {
+                                    loadingToast.remove();
+                                    if (!response.ok) {
+                                        throw new Error('File upload failed');
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    if (data.success && data.url) {
+                                        showToast('Document updated successfully!', 'success');
+                                        // Update the inner content to be a download link
+                                        container.innerHTML = `
+                                            <a href="${data.url}" target="_blank" 
+                                               class="px-5 py-3 bg-brand-sky hover:bg-brand-sky-dark text-white font-bold rounded-2xl transition-all duration-300 flex items-center space-x-2 text-sm shadow-sm hover:shadow">
+                                                <svg class="w-4.5 h-4.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                                </svg>
+                                                <span>Download / View</span>
+                                            </a>
+                                        `;
+                                    } else {
+                                        throw new Error(data.message || 'Upload failed');
+                                    }
+                                })
+                                .catch(err => {
+                                    loadingToast.remove();
+                                    showToast('Error uploading: ' + err.message, 'error');
+                                });
+                            });
+
+                            fileInput.click();
+                        });
+                    });
+                });
+            </script>
+        @endif
+    @endauth
 </body>
 </html>

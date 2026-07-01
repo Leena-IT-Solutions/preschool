@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0/dist/umd/lucide.js"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased font-sans flex min-h-screen" data-gramm="false" data-enable-grammarly="false">
 
@@ -42,7 +42,7 @@
                         'learning-approach' => 'Learning Approach',
                         'facilities' => 'Facilities',
                         'admission' => 'Admissions',
-                        'parent-corner' => 'Parent Corner',
+                        'notices' => 'Notices',
                         'contact' => 'Contact Page'
                     ];
                 @endphp

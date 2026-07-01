@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0/dist/umd/lucide.js"></script>
 </head>
 <body class="bg-brand-cream-light min-h-screen flex items-center justify-center p-4" data-gramm="false" data-enable-grammarly="false">
 
@@ -19,6 +19,7 @@
             <div class="inline-flex items-center justify-center bg-brand-sky text-white p-3.5 rounded-2xl shadow-lg">
                 <i data-lucide="lock" class="w-8 h-8"></i>
             </div>
+            <span class="text-lg font-bold text-brand-sky font-playful tracking-wide block uppercase mb-1">{{ $siteSettings->school_name }}</span>
             <h1 class="text-3xl font-extrabold text-gray-900 font-playful tracking-tight">Admin Dashboard</h1>
             <p class="text-sm text-gray-500 font-medium">Please sign in to manage Graceheart Preschool</p>
         </div>

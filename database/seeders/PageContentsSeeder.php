@@ -71,6 +71,66 @@ class PageContentsSeeder extends Seeder
                     'subtitle' => 'We would love to welcome you and your child to our campus. Reach out to us today!',
                 ],
             ],
+
+            // =========================================================================
+            // SEO METADATA FOR ALL PAGES
+            // =========================================================================
+            [
+                'page_key' => 'home',
+                'section_key' => 'seo',
+                'content' => [
+                    'meta_description' => 'Nurturing young minds with a play-based curriculum. Explore our early learning programs, kindergarten, and childcare options.',
+                    'meta_keywords' => 'preschool, kindergarten, play school, early learning, child care, daycare, bangalore preschool',
+                ],
+            ],
+            [
+                'page_key' => 'about',
+                'section_key' => 'seo',
+                'content' => [
+                    'meta_description' => 'Learn about Graceheart Preschool\'s mission, values, history, and meet our team of dedicated early childhood educators.',
+                    'meta_keywords' => 'about graceheart, preschool philosophy, early educators, daycare teaching team, school values',
+                ],
+            ],
+            [
+                'page_key' => 'learning-approach',
+                'section_key' => 'seo',
+                'content' => [
+                    'meta_description' => 'Discover our playful and structured learning approach. Learn how we foster cognitive, emotional, and social development in early learners.',
+                    'meta_keywords' => 'early curriculum, play-based learning, cognitive development, sensory learning, kindergarten syllabus',
+                ],
+            ],
+            [
+                'page_key' => 'facilities',
+                'section_key' => 'seo',
+                'content' => [
+                    'meta_description' => 'Explore our child-friendly campus facilities, including modern classrooms, sensory gardens, play areas, and secure environments.',
+                    'meta_keywords' => 'school infrastructure, indoor playground, sensory garden, child safety, smart classrooms, preschool campus',
+                ],
+            ],
+            [
+                'page_key' => 'admission',
+                'section_key' => 'seo',
+                'content' => [
+                    'meta_description' => 'Register your child at Graceheart Preschool. View admission criteria, fees structure, enrollment process, and submit inquiries online.',
+                    'meta_keywords' => 'preschool admission, enrollment, age criteria, application form, school fees, join preschool',
+                ],
+            ],
+            [
+                'page_key' => 'notices',
+                'section_key' => 'seo',
+                'content' => [
+                    'meta_description' => 'Stay updated with the latest notices, circulars, exam schedules, and holiday announcements from Graceheart Preschool.',
+                    'meta_keywords' => 'school notices, announcements, circulars, parents bulletin, school schedule, academic calendar',
+                ],
+            ],
+            [
+                'page_key' => 'contact',
+                'section_key' => 'seo',
+                'content' => [
+                    'meta_description' => 'Contact Graceheart Preschool. Get campus location, map directions, email address, phone numbers, and office timing hours.',
+                    'meta_keywords' => 'contact school, campus location, google map, phone number, email address, school timings',
+                ],
+            ],
         ];
 
         foreach ($contents as $item) {

@@ -14,5 +14,7 @@ class SiteSetting extends Model
         'facebook_url',
         'instagram_url',
         'logo_path',
+        'google_map_url',
+        'office_hours',
     ];
 }

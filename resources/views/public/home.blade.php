@@ -2,6 +2,9 @@
 
 @section('title', 'Nurturing Young Minds')
 
+@section('meta_description', $content['seo']['meta_description'] ?? 'Nurturing young minds with a play-based curriculum. Explore our early learning programs, kindergarten, and childcare options.')
+@section('meta_keywords', $content['seo']['meta_keywords'] ?? 'preschool, kindergarten, play school, early learning, child care, daycare, bangalore preschool')
+
 @section('content')
     <!-- Hero Section -->
     <section class="relative bg-[#fef08a] pt-16 pb-24 overflow-hidden">
@@ -41,17 +44,17 @@
                 <!-- Hero Content -->
                 <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
                     <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-sky-light text-brand-sky-dark border border-brand-sky/20 uppercase tracking-wider">
-                        ✨ Enrolling for Academic Year {{ date('Y') }}-{{ date('Y')+1 }}
+                        ✨ <span @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="hero" data-field="enrollment_text" @endif>{{ $content['hero']['enrollment_text'] ?? 'Enrolling for Academic Year 2026-2027' }}</span>
                     </span>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tight">
+                    <h1 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="hero" data-field="title" @endif class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tight">
                         {{ $content['hero']['title'] ?? 'Where Learning Meets Play!' }}
                     </h1>
-                    <p class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="hero" data-field="subtitle" @endif class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                         {{ $content['hero']['subtitle'] ?? 'At Graceheart, we nurture young minds with love, care, and a play-based curriculum designed to spark creativity.' }}
                     </p>
                     <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
                         <a href="{{ $content['hero']['cta_link'] ?? route('admission') }}" class="px-8 py-4 bg-brand-orange text-white font-bold text-lg rounded-full hover:bg-brand-orange-dark shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center space-x-2">
-                            <span>{{ $content['hero']['cta_text'] ?? 'Enroll Your Child' }}</span>
+                            <span @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="hero" data-field="cta_text" @endif>{{ $content['hero']['cta_text'] ?? 'Enroll Your Child' }}</span>
                             <i data-lucide="arrow-right" class="w-5 h-5"></i>
                         </a>
                         <a href="{{ route('about') }}" class="px-8 py-4 bg-white text-gray-700 font-bold text-lg rounded-full hover:bg-brand-cream-light border-2 border-brand-cream-dark/40 hover:border-brand-cream-dark shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center">
@@ -138,14 +141,14 @@
                 <!-- Welcome Content -->
                 <div class="space-y-6">
                     <div class="space-y-2">
-                        <span class="text-brand-orange font-bold text-lg tracking-wider font-playful uppercase block">
+                        <span @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="welcome" data-field="subtitle" @endif class="text-brand-orange font-bold text-lg tracking-wider font-playful uppercase block">
                             {{ $content['welcome']['subtitle'] ?? 'A Second Home for Your Little One' }}
                         </span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                        <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="welcome" data-field="title" @endif class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
                             {{ $content['welcome']['title'] ?? 'Welcome to Graceheart' }}
                         </h2>
                     </div>
-                    <p class="text-lg text-gray-600 leading-relaxed">
+                    <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="welcome" data-field="text" @endif class="text-lg text-gray-600 leading-relaxed">
                         {{ $content['welcome']['text'] ?? 'We believe that every child is unique and learns at their own pace. Our warm, nurturing environment and experienced teachers ensure your child feels safe, loved, and inspired to explore the world around them.' }}
                     </p>
                     <div class="pt-2">
@@ -170,7 +173,7 @@
     <section class="py-20 bg-brand-cream-light relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">
+                <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="values" data-field="title" @endif class="text-3xl sm:text-4xl font-extrabold text-gray-900">
                     {{ $content['values']['title'] ?? 'Our Core Pillars' }}
                 </h2>
                 <div class="w-24 h-2.5 bg-brand-yellow rounded-full mx-auto"></div>
@@ -178,7 +181,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 @if(!empty($content['values']['items']))
-                    @foreach($content['values']['items'] as $item)
+                    @foreach($content['values']['items'] as $index => $item)
                         @php
                             $colors = [
                                 'sky' => ['bg' => 'bg-brand-sky/15', 'text' => 'text-brand-sky-dark', 'border' => 'border-brand-sky/40', 'shadow' => 'shadow-[6px_6px_0px_#38bdf8]'],
@@ -192,8 +195,8 @@
                             <div class="w-14 h-14 rounded-2xl {{ $c['bg'] }} {{ $c['text'] }} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-200">
                                 <i data-lucide="{{ $item['icon'] ?? 'sparkles' }}" class="w-7 h-7"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-900 mb-3 font-playful">{{ $item['title'] }}</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed">{{ $item['desc'] }}</p>
+                            <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="values" data-field="items.{{ $index }}.title" @endif class="text-xl font-bold text-gray-900 mb-3 font-playful">{{ $item['title'] }}</h3>
+                            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="values" data-field="items.{{ $index }}.desc" @endif class="text-sm text-gray-600 leading-relaxed">{{ $item['desc'] }}</p>
                         </div>
                     @endforeach
                 @endif
@@ -212,10 +215,10 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
             <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">
+                <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="title" @endif class="text-3xl sm:text-4xl font-extrabold text-gray-900">
                     {{ $content['programs']['title'] ?? 'Our Programs' }}
                 </h2>
-                <p class="text-lg text-gray-600">
+                <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="subtitle" @endif class="text-lg text-gray-600">
                     {{ $content['programs']['subtitle'] ?? 'Tailored learning for every developmental stage' }}
                 </p>
                 <div class="w-24 h-2.5 bg-brand-green rounded-full mx-auto"></div>
@@ -280,12 +283,12 @@
                                 <!-- Details Column -->
                                 <div class="md:col-span-7 space-y-6">
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                        <h3 class="text-3xl font-bold text-gray-900 font-playful">{{ $program['name'] }}</h3>
+                                        <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="items.{{ $index }}.name" @endif class="text-3xl font-bold text-gray-900 font-playful">{{ $program['name'] }}</h3>
                                         <span class="inline-block self-start px-4 py-1.5 rounded-full text-xs font-extrabold {{ $c['accent'] }} text-white uppercase tracking-wider shadow-sm">
-                                            Age: {{ $program['age'] }}
+                                            Age: <span @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="items.{{ $index }}.age" @endif>{{ $program['age'] }}</span>
                                         </span>
                                     </div>
-                                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                                    <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="items.{{ $index }}.desc" @endif class="text-gray-600 leading-relaxed text-sm md:text-base">
                                         {{ $program['desc'] }}
                                     </p>
                                     
@@ -305,7 +308,7 @@
                                     <div class="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-gray-100">
                                         <div class="text-sm text-gray-500 flex items-center space-x-1.5">
                                             <i data-lucide="clock" class="w-4 h-4 text-gray-400"></i>
-                                            <span>Timing: <strong class="text-gray-700">{{ $program['time'] }}</strong></span>
+                                            <span>Timing: <strong @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="items.{{ $index }}.time" @endif class="text-gray-700">{{ $program['time'] }}</strong></span>
                                         </div>
                                         <a href="{{ route('admission') }}" class="w-full sm:w-auto sm:ml-auto px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-center rounded-2xl transition-all duration-300 shadow-md">
                                             Inquire Details
@@ -456,4 +459,5 @@
             </div>
         </div>
     </section>
+
 @endsection

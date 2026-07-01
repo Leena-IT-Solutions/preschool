@@ -14,7 +14,7 @@ class PageContentController extends Controller
      */
     public function edit(string $pageKey)
     {
-        $validPages = ['home', 'about', 'learning-approach', 'facilities', 'admission', 'parent-corner', 'contact'];
+        $validPages = ['home', 'about', 'learning-approach', 'facilities', 'admission', 'notices', 'contact'];
         
         if (!in_array($pageKey, $validPages)) {
             abort(404);
@@ -24,7 +24,14 @@ class PageContentController extends Controller
             ->get()
             ->keyBy('section_key');
 
-        return view('admin.pages.edit', compact('pageKey', 'sections'));
+        $homePrograms = null;
+        if ($pageKey === 'admission') {
+            $homePrograms = PageContent::where('page_key', 'home')
+                ->where('section_key', 'programs')
+                ->first();
+        }
+
+        return view('admin.pages.edit', compact('pageKey', 'sections', 'homePrograms'));
     }
 
     /**
@@ -32,7 +39,7 @@ class PageContentController extends Controller
      */
     public function update(Request $request, string $pageKey)
     {
-        $validPages = ['home', 'about', 'learning-approach', 'facilities', 'admission', 'parent-corner', 'contact'];
+        $validPages = ['home', 'about', 'learning-approach', 'facilities', 'admission', 'notices', 'contact'];
         
         if (!in_array($pageKey, $validPages)) {
             abort(404);
@@ -61,8 +68,8 @@ class PageContentController extends Controller
             ]);
         }
 
-        // Validate 5MB limit for Parent Corner resource files
-        if ($pageKey === 'parent-corner') {
+        // Validate 5MB limit for Notices resource files
+        if ($pageKey === 'notices') {
             $request->validate([
                 'images.resources.links.*.file_path' => 'nullable|file|max:5120',
             ], [
@@ -123,5 +130,66 @@ class PageContentController extends Controller
             }
         }
         return $content;
+    }
+
+    /**
+     * Update page content inline (AJAX).
+     */
+    public function inlineUpdate(Request $request, string $pageKey)
+    {
+        $validPages = ['home', 'about', 'learning-approach', 'facilities', 'admission', 'notices', 'contact'];
+        
+        if (!in_array($pageKey, $validPages)) {
+            return response()->json(['error' => 'Invalid page key'], 404);
+        }
+
+        $validated = $request->validate([
+            'section_key' => 'required|string',
+            'field' => 'required|string',
+            'value' => 'nullable|string',
+            'file' => 'nullable|file|max:5120', // Limit to 5MB
+        ]);
+
+        $pageContent = PageContent::where('page_key', $pageKey)
+            ->where('section_key', $validated['section_key'])
+            ->first();
+
+        if (!$pageContent) {
+            return response()->json(['error' => 'Section not found'], 404);
+        }
+
+        $content = $pageContent->content;
+        
+        // Handle dynamic inline file/image upload
+        if ($request->hasFile('file') && $request->file('file')->isValid()) {
+            $uploadedFile = $request->file('file');
+            // Delete old file if it exists
+            $oldPath = data_get($content, $validated['field']);
+            if (!empty($oldPath) && is_string($oldPath)) {
+                Storage::disk('public')->delete($oldPath);
+            }
+            // Store new file (images in images/, others in documents/)
+            $folder = str_starts_with($uploadedFile->getMimeType(), 'image/') ? 'images' : 'documents';
+            $filePath = $uploadedFile->store($folder, 'public');
+            
+            data_set($content, $validated['field'], $filePath);
+            $pageContent->update(['content' => $content]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'File uploaded successfully',
+                'url' => asset('storage/' . $filePath)
+            ]);
+        }
+
+        // Use data_set to dynamically update flat or nested arrays (e.g. items.0.title)
+        data_set($content, $validated['field'], $validated['value']);
+
+        $pageContent->update(['content' => $content]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Content updated successfully'
+        ]);
     }
 }

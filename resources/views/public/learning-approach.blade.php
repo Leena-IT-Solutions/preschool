@@ -2,6 +2,9 @@
 
 @section('title', 'Learning Approach')
 
+@section('meta_description', $content['seo']['meta_description'] ?? 'Discover our playful and structured learning approach. Learn how we foster cognitive, emotional, and social development in early learners.')
+@section('meta_keywords', $content['seo']['meta_keywords'] ?? 'early curriculum, play-based learning, cognitive development, sensory learning, kindergarten syllabus')
+
 @section('content')
     <!-- Hero Section -->
     <section class="relative bg-[#fed7aa] pt-20 pb-20 overflow-hidden">
@@ -31,10 +34,10 @@
             <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-brand-orange/20 text-brand-orange-dark border border-brand-orange/25 uppercase tracking-wider">
                 🎓 Play-Based Learning
             </span>
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
+            <h1 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="hero" data-field="title" @endif class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
                 {{ $content['hero']['title'] ?? 'How We Teach' }}
             </h1>
-            <p class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed font-medium">
+            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="hero" data-field="subtitle" @endif class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed font-medium">
                 {{ $content['hero']['subtitle'] ?? 'A child-centric, play-based approach that sparks a lifelong love for learning.' }}
             </p>
         </div>
@@ -57,10 +60,10 @@
                     </div>
                 </div>
                 <div class="md:col-span-9 space-y-4">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                    <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="methodology" data-field="title" @endif class="text-2xl sm:text-3xl font-extrabold text-gray-900">
                         {{ $content['methodology']['title'] ?? 'Our Learning Philosophy' }}
                     </h2>
-                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                    <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="methodology" data-field="text" @endif class="text-gray-600 leading-relaxed text-sm md:text-base">
                         {{ $content['methodology']['text'] ?? 'We combine the best of Montessori and Play-Way methods. By offering a mix of structured activities and child-led exploration, we foster cognitive, social, emotional, and physical development. Children learn by doing, asking questions, and interacting with their peers.' }}
                     </p>
                 </div>
@@ -72,10 +75,10 @@
     <section class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">
+                <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="key_areas" data-field="title" @endif class="text-3xl sm:text-4xl font-extrabold text-gray-900">
                     {{ $content['key_areas']['title'] ?? 'Curriculum Areas' }}
                 </h2>
-                <p class="text-lg text-gray-600">
+                <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="key_areas" data-field="subtitle" @endif class="text-lg text-gray-600">
                     {{ $content['key_areas']['subtitle'] ?? 'Hands-on learning across key domains of early childhood' }}
                 </p>
                 <div class="w-24 h-2.5 bg-brand-orange rounded-full mx-auto"></div>
@@ -91,7 +94,7 @@
                             'green' => ['border' => 'border-brand-green/40', 'shadow' => 'shadow-[6px_6px_0px_#4ade80]', 'bg' => 'bg-brand-green/15', 'text' => 'text-brand-green-dark']
                         ];
                     @endphp
-                    @foreach($content['key_areas']['items'] as $item)
+                    @foreach($content['key_areas']['items'] as $index => $item)
                         @php
                             $c = $areaColors[$item['color'] ?? 'sky'];
                         @endphp
@@ -99,8 +102,8 @@
                             <div class="w-12 h-12 rounded-xl {{ $c['bg'] }} {{ $c['text'] }} flex items-center justify-center">
                                 <i data-lucide="{{ $item['icon'] }}" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-900 font-playful">{{ $item['title'] }}</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed">{{ $item['desc'] }}</p>
+                            <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="key_areas" data-field="items.{{ $index }}.title" @endif class="text-xl font-bold text-gray-900 font-playful">{{ $item['title'] }}</h3>
+                            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="key_areas" data-field="items.{{ $index }}.desc" @endif class="text-gray-600 text-sm leading-relaxed">{{ $item['desc'] }}</p>
                         </div>
                     @endforeach
                 @endif
@@ -123,10 +126,10 @@
                         </div>
                         
                         <div class="space-y-2">
-                            <h3 class="text-2xl font-extrabold text-gray-900 font-playful">
+                            <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="development_pillars" data-field="title" @endif class="text-2xl font-extrabold text-gray-900 font-playful">
                                 {{ $content['development_pillars']['title'] ?? 'Pillars of Development' }}
                             </h3>
-                            <p class="text-sm text-gray-600 leading-relaxed font-medium">
+                            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="development_pillars" data-field="subtitle" @endif class="text-sm text-gray-600 leading-relaxed font-medium">
                                 {{ $content['development_pillars']['subtitle'] ?? 'Fostering holistic growth in every child' }}
                             </p>
                         </div>
@@ -149,7 +152,7 @@
                                 'green' => ['bg' => 'bg-[#dcfce7]', 'icon' => 'bg-brand-green text-white']
                             ];
                         @endphp
-                        @foreach($content['development_pillars']['items'] as $item)
+                        @foreach($content['development_pillars']['items'] as $index => $item)
                             @php
                                 $c = $pillarColors[$item['color'] ?? 'sky'];
                             @endphp
@@ -160,8 +163,8 @@
                                 </div>
                                 <!-- Text -->
                                 <div class="space-y-1">
-                                    <h4 class="text-lg font-extrabold text-gray-900 font-playful">{{ $item['title'] }}</h4>
-                                    <p class="text-gray-600 text-sm leading-relaxed font-medium">{{ $item['desc'] }}</p>
+                                    <h4 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="development_pillars" data-field="items.{{ $index }}.title" @endif class="text-lg font-extrabold text-gray-900 font-playful">{{ $item['title'] }}</h4>
+                                    <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="development_pillars" data-field="items.{{ $index }}.desc" @endif class="text-gray-600 text-sm leading-relaxed font-medium">{{ $item['desc'] }}</p>
                                 </div>
                             </div>
                         @endforeach
@@ -176,10 +179,10 @@
     <section class="py-24 bg-brand-cream-light relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">
+                <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="title" @endif class="text-3xl sm:text-4xl font-extrabold text-gray-900">
                     {{ $content['schedule']['title'] ?? 'A Typical Day at Graceheart' }}
                 </h2>
-                <p class="text-lg text-gray-600">
+                <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="subtitle" @endif class="text-lg text-gray-600">
                     {{ $content['schedule']['subtitle'] ?? 'A balanced routine of learning, play, and rest' }}
                 </p>
                 <div class="w-24 h-2.5 bg-brand-sky rounded-full mx-auto"></div>
@@ -234,11 +237,11 @@
                                     @if($isLeft)
                                         <!-- Main Card -->
                                         <div class="bg-white p-6 rounded-[2rem] shadow-md border-2 border-brand-cream-dark/30 hover:shadow-lg transition-all duration-300 inline-block text-left w-full relative">
-                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-{{ $color }}/15 text-{{ $color }}-dark mb-3">
+                                            <span @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="items.{{ $index }}.time" @endif class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-{{ $color }}/15 text-{{ $color }}-dark mb-3">
                                                 {{ $item['time'] }}
                                             </span>
-                                            <h3 class="text-lg font-bold text-gray-900 font-playful mb-2">{{ $item['activity'] }}</h3>
-                                            <p class="text-sm text-gray-600 leading-relaxed">{{ $item['details'] }}</p>
+                                            <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="items.{{ $index }}.activity" @endif class="text-lg font-bold text-gray-900 font-playful mb-2">{{ $item['activity'] }}</h3>
+                                            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="items.{{ $index }}.details" @endif class="text-sm text-gray-600 leading-relaxed">{{ $item['details'] }}</p>
                                         </div>
                                     @else
                                         <!-- Animal Companion Card (shows on the opposite side to balance the layout) -->
@@ -257,11 +260,11 @@
                                     @if(!$isLeft)
                                         <!-- Main Card -->
                                         <div class="bg-white p-6 rounded-[2rem] shadow-md border-2 border-brand-cream-dark/30 hover:shadow-lg transition-all duration-300 inline-block text-left w-full">
-                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-{{ $color }}/15 text-{{ $color }}-dark mb-3">
+                                            <span @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="items.{{ $index }}.time" @endif class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-{{ $color }}/15 text-{{ $color }}-dark mb-3">
                                                 {{ $item['time'] }}
                                             </span>
-                                            <h3 class="text-lg font-bold text-gray-900 font-playful mb-2">{{ $item['activity'] }}</h3>
-                                            <p class="text-sm text-gray-600 leading-relaxed">{{ $item['details'] }}</p>
+                                            <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="items.{{ $index }}.activity" @endif class="text-lg font-bold text-gray-900 font-playful mb-2">{{ $item['activity'] }}</h3>
+                                            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="learning-approach" data-section="schedule" data-field="items.{{ $index }}.details" @endif class="text-sm text-gray-600 leading-relaxed">{{ $item['details'] }}</p>
                                         </div>
                                     @else
                                         <!-- Animal Companion Card -->

@@ -24,6 +24,7 @@ class HomePageSeeder extends Seeder
                     'subtitle' => 'At Graceheart, we nurture young minds with love, care, and a play-based curriculum designed to spark creativity.',
                     'cta_text' => 'Apply for Admission',
                     'cta_link' => '/admission',
+                    'enrollment_text' => 'Enrolling for Academic Year 2026-2027',
                 ],
             ],
             [

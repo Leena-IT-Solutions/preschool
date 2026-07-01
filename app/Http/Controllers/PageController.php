@@ -49,13 +49,14 @@ class PageController extends Controller
     public function admission()
     {
         $content = $this->getPageContent('admission');
-        return view('public.admission', compact('content'));
+        $homeContent = $this->getPageContent('home');
+        return view('public.admission', compact('content', 'homeContent'));
     }
 
-    public function parentCorner()
+    public function notices()
     {
-        $content = $this->getPageContent('parent-corner');
-        return view('public.parent-corner', compact('content'));
+        $content = $this->getPageContent('notices');
+        return view('public.notices', compact('content'));
     }
 
     public function contact()

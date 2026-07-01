@@ -83,6 +83,33 @@
                 </div>
             </div>
 
+            <!-- Map & Timings Section -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2">Campus Map & Timings</h3>
+                
+                <div class="grid grid-cols-1 gap-4">
+                    <!-- Google Map Link -->
+                    <div class="space-y-1.5">
+                        <label for="google_map_url" class="block text-xs font-bold text-gray-600 uppercase">Google Map Link / Embed URL</label>
+                        <input type="text" name="google_map_url" id="google_map_url" value="{{ old('google_map_url', $settings->google_map_url) }}"
+                               class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-sky focus:ring-0 outline-none text-sm"
+                               placeholder="e.g., https://www.google.com/maps/embed?pb=...">
+                        <p class="text-[10px] text-gray-400">Paste either the embed URL (from Google Maps > Share > Embed a map > src attribute) or direct Google Map location link.</p>
+                        @error('google_map_url') <p class="text-xs text-brand-orange font-semibold mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Office Timing Hours -->
+                    <div class="space-y-1.5">
+                        <label for="office_hours" class="block text-xs font-bold text-gray-600 uppercase">Office Timing Hours</label>
+                        <textarea name="office_hours" id="office_hours" rows="3"
+                                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-sky focus:ring-0 outline-none text-sm resize-none"
+                                  placeholder="e.g. Mon - Fri: 8:30 AM - 3:30 PM&#10;Saturday: 9:00 AM - 1:00 PM">{{ old('office_hours', $settings->office_hours) }}</textarea>
+                        <p class="text-[10px] text-gray-400">Enter timing hours shown on the public Contact page. Supports multiple lines.</p>
+                        @error('office_hours') <p class="text-xs text-brand-orange font-semibold mt-1">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+            </div>
+
             <!-- Logo Section -->
             <div class="space-y-4 pt-4">
                 <h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2">School Logo</h3>

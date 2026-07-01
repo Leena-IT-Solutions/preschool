@@ -233,6 +233,8 @@ class DashboardController extends Controller
             'address' => 'required|string',
             'facebook_url' => 'nullable|url|max:255',
             'instagram_url' => 'nullable|url|max:255',
+            'google_map_url' => 'nullable|string|max:2000',
+            'office_hours' => 'nullable|string',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 

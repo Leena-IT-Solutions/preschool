@@ -22,8 +22,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (Schema::hasTable('site_settings')) {
-            view()->share('siteSettings', SiteSetting::first() ?? new SiteSetting());
-        }
+        view()->composer('*', function ($view) {
+            if (Schema::hasTable('site_settings')) {
+                $view->with('siteSettings', SiteSetting::first() ?? new SiteSetting());
+            } else {
+                $view->with('siteSettings', new SiteSetting());
+            }
+        });
     }
 }

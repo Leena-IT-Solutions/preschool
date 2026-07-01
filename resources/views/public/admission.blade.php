@@ -2,6 +2,9 @@
 
 @section('title', 'Admissions')
 
+@section('meta_description', $content['seo']['meta_description'] ?? 'Register your child at Graceheart Preschool. View admission criteria, fees structure, enrollment process, and submit inquiries online.')
+@section('meta_keywords', $content['seo']['meta_keywords'] ?? 'preschool admission, enrollment, age criteria, application form, school fees, join preschool')
+
 @section('content')
     <!-- Hero Section -->
     <section class="relative bg-[#bae6fd] pt-20 pb-20 overflow-hidden">
@@ -31,10 +34,10 @@
             <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-brand-sky/20 text-brand-sky-dark border border-brand-sky/25 uppercase tracking-wider">
                 ✨ Admissions Open
             </span>
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
+            <h1 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="admission" data-section="hero" data-field="title" @endif class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
                 {{ $content['hero']['title'] ?? 'Join the Graceheart Family' }}
             </h1>
-            <p class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed font-medium">
+            <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="admission" data-section="hero" data-field="subtitle" @endif class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed font-medium">
                 {{ $content['hero']['subtitle'] ?? 'Simple steps to secure a bright, joyful future for your child.' }}
             </p>
         </div>
@@ -53,7 +56,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto items-start">
                 <!-- Admission Steps -->
                 <div class="lg:col-span-7 space-y-8">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-6">
+                    <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="admission" data-section="process" data-field="title" @endif class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-6">
                         {{ $content['process']['title'] ?? 'Our Admission Process' }}
                     </h2>
                     @if(!empty($content['process']['steps']))
@@ -76,8 +79,8 @@
                                         {{ $step['step'] }}
                                     </div>
                                     <div>
-                                        <h3 class="text-lg font-bold text-gray-900 font-playful mb-1">{{ $step['title'] }}</h3>
-                                        <p class="text-sm text-gray-600 leading-relaxed">{{ $step['desc'] }}</p>
+                                        <h3 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="admission" data-section="process" data-field="steps.{{ $index }}.title" @endif class="text-lg font-bold text-gray-900 font-playful mb-1">{{ $step['title'] }}</h3>
+                                        <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="admission" data-section="process" data-field="steps.{{ $index }}.desc" @endif class="text-sm text-gray-600 leading-relaxed">{{ $step['desc'] }}</p>
                                     </div>
                                 </div>
                             @endforeach
@@ -88,10 +91,10 @@
                 <!-- Age Criteria -->
                 <div class="lg:col-span-5 bg-white p-8 rounded-[2.5rem] border-2 border-brand-yellow/40 shadow-[8px_8px_0px_#facc15] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-200 cursor-pointer space-y-6">
                     <div>
-                        <h2 class="text-2xl font-bold text-gray-900 font-playful mb-1">
+                        <h2 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="admission" data-section="criteria" data-field="title" @endif class="text-2xl font-bold text-gray-900 font-playful mb-1">
                             {{ $content['criteria']['title'] ?? 'Age Criteria' }}
                         </h2>
-                        <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">
+                        <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="admission" data-section="criteria" data-field="subtitle" @endif class="text-xs text-gray-500 font-medium uppercase tracking-wider">
                             {{ $content['criteria']['subtitle'] ?? 'Calculated as of June 1st of the academic year' }}
                         </p>
                     </div>
@@ -105,11 +108,11 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-brand-yellow/10 text-sm text-gray-600">
-                                @if(!empty($content['criteria']['items']))
-                                    @foreach($content['criteria']['items'] as $item)
+                                @if(!empty($homeContent['programs']['items']))
+                                    @foreach($homeContent['programs']['items'] as $index => $item)
                                         <tr>
-                                            <td class="px-6 py-4 font-semibold text-gray-900">{{ $item['program'] }}</td>
-                                            <td class="px-6 py-4">{{ $item['age'] }}</td>
+                                            <td @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="items.{{ $index }}.name" @endif class="px-6 py-4 font-semibold text-gray-900">{{ $item['name'] }}</td>
+                                            <td @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="home" data-section="programs" data-field="items.{{ $index }}.age" @endif class="px-6 py-4">{{ $item['age'] }}</td>
                                         </tr>
                                     @endforeach
                                 @endif

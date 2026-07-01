@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             LearningApproachPageSeeder::class,
             FacilitiesPageSeeder::class,
             AdmissionPageSeeder::class,
-            ParentCornerPageSeeder::class,
+            NoticesPageSeeder::class,
             InquirySeeder::class,
             ContactMessageSeeder::class,
             PageContentsSeeder::class,

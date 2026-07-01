@@ -2,6 +2,9 @@
 
 @section('title', 'Contact Us')
 
+@section('meta_description', $content['seo']['meta_description'] ?? 'Contact Graceheart Preschool. Get campus location, map directions, email address, phone numbers, and office timing hours.')
+@section('meta_keywords', $content['seo']['meta_keywords'] ?? 'contact school, campus location, google map, phone number, email address, school timings')
+
 @section('content')
     <!-- Hero Section -->
     <section class="relative bg-[#fed7aa] pt-20 pb-20 overflow-hidden">
@@ -32,10 +35,10 @@
                     <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-brand-orange/20 text-brand-orange-dark border border-brand-orange/25 uppercase tracking-wider">
                         👋 Say Hello
                     </span>
-                    <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
+                    <h1 @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="contact" data-section="hero" data-field="title" @endif class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
                         {{ $content['hero']['title'] ?? 'Get in Touch' }}
                     </h1>
-                    <p class="text-lg text-gray-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                    <p @if(auth()->check() && auth()->user()->role === 'admin') contenteditable="true" data-inline-editable="true" data-page="contact" data-section="hero" data-field="subtitle" @endif class="text-lg text-gray-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
                         {{ $content['hero']['subtitle'] ?? 'We would love to welcome you and your child to our campus. Reach out to us today!' }}
                     </p>
                 </div>
@@ -97,7 +100,14 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900 text-sm font-playful">Our Campus</h4>
-                                <p class="text-sm text-gray-700 font-semibold mt-0.5 leading-relaxed">{{ $siteSettings->address }}</p>
+                                @if(!empty($siteSettings->google_map_url))
+                                    <a href="{{ $siteSettings->google_map_url }}" target="_blank" class="text-sm text-gray-700 font-semibold mt-0.5 leading-relaxed hover:text-brand-orange transition-colors flex items-start">
+                                        <span>{{ $siteSettings->address }}</span>
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1.5 mt-0.5 text-brand-orange shrink-0"></i>
+                                    </a>
+                                @else
+                                    <p class="text-sm text-gray-700 font-semibold mt-0.5 leading-relaxed">{{ $siteSettings->address }}</p>
+                                @endif
                             </div>
                         </div>
 
@@ -108,8 +118,12 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900 text-sm font-playful">Timings</h4>
-                                <p class="text-sm text-gray-700 font-semibold mt-0.5">Mon - Fri: 8:30 AM - 3:30 PM</p>
-                                <p class="text-xs text-gray-400">Saturday: 9:00 AM - 1:00 PM</p>
+                                @if(!empty($siteSettings->office_hours))
+                                    <div class="text-sm text-gray-700 font-semibold mt-0.5 leading-relaxed font-sans whitespace-pre-line">{!! e($siteSettings->office_hours) !!}</div>
+                                @else
+                                    <p class="text-sm text-gray-700 font-semibold mt-0.5 font-sans">Mon - Fri: 8:30 AM - 3:30 PM</p>
+                                    <p class="text-xs text-gray-400 font-sans">Saturday: 9:00 AM - 1:00 PM</p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -215,7 +229,7 @@
             </div>
             <!-- Framed Map -->
             <div class="rounded-[3rem] overflow-hidden border-8 border-white shadow-xl h-[400px] relative bg-gray-100 max-w-5xl mx-auto">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9734199923835!2d77.59247731536484!3d12.971598718361099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c0c7b01d%3A0x63db61a7a03fb40e!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1624869500000!5m2!1sen!2sin" 
+                <iframe src="{{ !empty($siteSettings->google_map_url) ? $siteSettings->google_map_url : 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9734199923835!2d77.59247731536484!3d12.971598718361099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c0c7b01d%3A0x63db61a7a03fb40e!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1624869500000!5m2!1sen!2sin' }}" 
                         class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
